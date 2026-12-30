@@ -1,0 +1,29 @@
+{
+  "items": [
+    {
+      "type": "file",
+      "ctime": 1798588800000,
+      "path": "Старт.md"
+    },
+    {
+      "type": "file",
+      "ctime": 1798588800001,
+      "path": "01 Inbox/Входящие.md"
+    },
+    {
+      "type": "file",
+      "ctime": 1798588800002,
+      "path": "00 Navigation/Календарь.md"
+    },
+    {
+      "type": "file",
+      "ctime": 1798588800003,
+      "path": "00 Navigation/Задачи.md"
+    },
+    {
+      "type": "file",
+      "ctime": 1798588800004,
+      "path": "00 Navigation/Отчёты.md"
+    }
+  ]
+}

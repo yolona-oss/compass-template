@@ -1,0 +1,79 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+    - (note["type"] == "занятие" || note["type"] == "знание" || note["type"] == "курс" || note["type"] == "источник")
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: К повторению
+    filters: note["review"] && date(note["review"]) <= today()
+    order:
+      - file.name
+      - повтор
+      - тема
+      - итог
+    sort:
+      - property: повтор
+        direction: ASC
+  - type: table
+    name: Занятия
+    filters: (note["type"] == "занятие")
+    order:
+      - file.name
+      - дата
+      - тема
+      - минуты
+      - итог
+      - повтор
+    sort:
+      - property: дата
+        direction: DESC
+    summaries:
+      минуты: Sum
+  - type: table
+    name: Все повторения
+    filters: note["review"] != null
+    order:
+      - file.name
+      - повтор
+      - тема
+    sort:
+      - property: повтор
+        direction: ASC
+  - type: table
+    name: Понятия
+    filters: (note["type"] == "знание")
+    order:
+      - file.name
+      - тема
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Курсы
+    filters: (note["type"] == "курс")
+    order:
+      - file.name
+      - статус
+      - шаг
+      - тема
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Библиотека
+    filters: (note["type"] == "источник")
+    order:
+      - file.name
+      - автор
+      - статус
+      - тема
+      - итог
+    sort:
+      - property: дата
+        direction: DESC

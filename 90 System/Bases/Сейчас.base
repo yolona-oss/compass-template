@@ -1,0 +1,19 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: Текущие периоды
+    filters: note["date"] && ((note["type"] == "день" && date(note["date"]).format("YYYY-MM-DD") == today().format("YYYY-MM-DD")) || (note["type"] == "неделя" && date(note["date"]).format("GGGG-[W]WW") == today().format("GGGG-[W]WW")) || (note["type"] == "месяц" && date(note["date"]).format("YYYY-MM") == today().format("YYYY-MM")) || (note["type"] == "квартал" && date(note["date"]).format("YYYY-[Q]Q") == today().format("YYYY-[Q]Q")) || (note["type"] == "год" && date(note["date"]).format("YYYY") == today().format("YYYY")))
+    order:
+      - file.name
+      - тип
+      - итог
+    sort:
+      - property: file.name
+        direction: ASC

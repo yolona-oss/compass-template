@@ -1,0 +1,94 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: Моменты
+    filters: (note["type"] == "событие")
+    order:
+      - file.name
+      - дата
+      - итог
+      - люди
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Связь
+    filters: note["type"] == "человек" && note["next_contact"] != null
+    order:
+      - file.name
+      - контакт
+      - шаг
+    sort:
+      - property: контакт
+        direction: ASC
+  - type: table
+    name: Люди
+    filters: (note["type"] == "человек")
+    order:
+      - file.name
+      - контакт
+      - шаг
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Эксперименты
+    filters: (note["type"] == "эксперимент")
+    order:
+      - file.name
+      - статус
+      - проверка
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Идеи
+    filters: (note["type"] == "идея")
+    order:
+      - file.name
+      - статус
+      - шаг
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Поездки
+    filters: (note["type"] == "поездка")
+    order:
+      - file.name
+      - дата
+      - статус
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Финансы
+    filters: (note["type"] == "бюджет")
+    order:
+      - file.name
+      - дата
+      - доход
+      - расходы
+      - валюта
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Дом
+    filters: (note["type"] == "имущество")
+    order:
+      - file.name
+      - проверка
+      - шаг
+    sort:
+      - property: проверка
+        direction: ASC

@@ -1,0 +1,18 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+    - file.inFolder("01 Inbox") && file.name != "Входящие"
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: Свежие
+    order:
+      - file.name
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC

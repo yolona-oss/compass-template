@@ -1,0 +1,66 @@
+filters:
+  and:
+  - file.ext == "md"
+  - '!file.inFolder("90 System")'
+  - '!file.inFolder("99 Archive")'
+  - (note["type"] == "цель" || note["type"] == "проект")
+properties:
+  file.name:
+    displayName: Запись
+views:
+- type: table
+  name: В работе
+  order:
+  - file.name
+  - note.next_step
+  - note.due
+  - note.area
+  filters: note["status"] == "активно"
+  sort:
+  - property: note.due
+    direction: ASC
+- type: table
+  name: Цели
+  order:
+  - file.name
+  - note.current
+  - note.target
+  - note.unit
+  - note.due
+  - note.status
+  filters: (note["type"] == "цель")
+  sort:
+  - property: note.due
+    direction: ASC
+- type: table
+  name: Проекты
+  order:
+  - file.name
+  - note.status
+  - note.next_step
+  - note.due
+  - note.area
+  filters: (note["type"] == "проект")
+  sort:
+  - property: note.due
+    direction: ASC
+- type: table
+  name: Жду
+  order:
+  - file.name
+  - note.next_step
+  - note.due
+  filters: note["status"] == "жду"
+  sort:
+  - property: note.due
+    direction: ASC
+- type: table
+  name: Завершено
+  order:
+  - file.name
+  - note.area
+  - note.summary
+  filters: note["status"] == "готово"
+  sort:
+  - property: file.mtime
+    direction: DESC

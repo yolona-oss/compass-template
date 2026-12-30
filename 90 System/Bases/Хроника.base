@@ -1,0 +1,69 @@
+filters:
+  and:
+  - file.ext == "md"
+  - '!file.inFolder("90 System")'
+  - '!file.inFolder("99 Archive")'
+  - note["type"] != null
+properties:
+  file.name:
+    displayName: Запись
+views:
+- type: table
+  name: За неделю
+  order:
+  - file.name
+  - note.summary
+  - note.type
+  - note.date
+  filters: note["date"] && date(note["date"]) >= today() - "6d" && date(note["date"]) <= today()
+  sort:
+  - property: note.date
+    direction: DESC
+- type: table
+  name: Дни
+  order:
+  - file.name
+  - note.summary
+  - note.sleep
+  - note.energy
+  - note.focus
+  filters: (note["type"] == "день")
+  sort:
+  - property: note.date
+    direction: DESC
+  summaries:
+    note.sleep: Average
+    note.energy: Average
+    note.focus: Sum
+- type: table
+  name: Привычки
+  order:
+  - file.name
+  - note.habits
+  - note.energy
+  - note.sleep
+  filters: (note["type"] == "день")
+  sort:
+  - property: note.date
+    direction: DESC
+- type: table
+  name: Планы и итоги
+  order:
+  - file.name
+  - note.type
+  - note.summary
+  - note.date
+  filters: (note["type"] == "неделя" || note["type"] == "месяц" || note["type"] == "квартал" || note["type"] == "год" || note["type"] == "отчёт" || note["type"] == "сводка")
+  sort:
+  - property: note.date
+    direction: DESC
+- type: table
+  name: Недавно изменены
+  order:
+  - file.name
+  - file.mtime
+  - note.type
+  sort:
+  - property: file.mtime
+    direction: DESC
+  limit: 12

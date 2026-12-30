@@ -1,0 +1,54 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: Планёрки
+    filters: (note["type"] == "встреча")
+    order:
+      - file.name
+      - дата
+      - проект
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Результаты
+    filters: (note["type"] == "результат")
+    order:
+      - file.name
+      - дата
+      - проект
+      - итог
+      - эффект
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Решения
+    filters: (note["type"] == "решение")
+    order:
+      - file.name
+      - дата
+      - проект
+      - итог
+      - проверка
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Отчёты
+    filters: (note["type"] == "отчёт")
+    order:
+      - file.name
+      - дата
+      - итог
+    sort:
+      - property: дата
+        direction: DESC

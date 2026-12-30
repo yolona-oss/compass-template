@@ -1,0 +1,7 @@
+{
+  "showRibbon": true,
+  "accentColor": "#4a81ce",
+  "enabledCssSnippets": [
+    "vault-design"
+  ]
+}

@@ -1,0 +1,129 @@
+/* Only notes marked with compass classes use this palette. */
+:is(.compass-home,.compass-page,.compass-entry) {
+  --cp-ink:#193452;
+  --cp-blue:#255ba3;
+  --cp-muted:#4a617d;
+  --cp-surface:#eef4fb;
+  --cp-line:#ceddef;
+  --cp-accent:#285fae;
+  --cp-back:#f9fbfe;
+  --cp-tint:58,113,179;
+  --link-color:var(--cp-blue);
+  --link-external-color:var(--cp-blue);
+  --h1-color:var(--cp-ink);
+  --h2-color:var(--cp-ink);
+  --h3-color:var(--cp-blue);
+  --h2-size:1.26em;
+  --h3-size:1.09em;
+  --inline-title-color:var(--cp-ink);
+  --table-header-background:var(--cp-surface);
+  --table-border-color:var(--cp-line);
+  --checkbox-color:var(--cp-accent);
+  --checkbox-border-color:#7292b9;
+  --blockquote-border-color:#6896ce;
+  --code-background:var(--cp-surface);
+  --code-normal:var(--cp-blue);
+}
+.theme-dark :is(.compass-home,.compass-page,.compass-entry) {
+  --cp-ink:#e0ecff;
+  --cp-blue:#90beff;
+  --cp-muted:#adbed6;
+  --cp-surface:#1e2d42;
+  --cp-line:#31445d;
+  --cp-accent:#386cba;
+  --cp-back:#141f30;
+  --cp-tint:130,181,250;
+}
+:is(.compass-home,.compass-page,.compass-entry) :is(.bases-embed,.internal-embed.bases-embed) {
+  border:1px solid var(--cp-line);
+  border-radius:14px;
+  overflow:hidden;
+  --bases-table-header-background:var(--cp-surface);
+}
+:is(.compass-home,.compass-page,.compass-entry) h2 {
+  padding-bottom:.38em;
+  border-bottom:1px solid var(--cp-line);
+  letter-spacing:-.02em;
+}
+:is(.compass-home,.compass-page,.compass-entry) .callout {
+  --callout-color:var(--cp-tint);
+  border-radius:14px;
+}
+:is(.compass-home,.compass-page).markdown-preview-view .metadata-container,
+:is(.compass-home,.compass-page).markdown-preview-view .inline-title {display:none}
+.compass-home {--file-line-width:880px;--p-spacing:.8rem}
+.compass-home .image-embed[alt="Север.svg"] img,
+.compass-home img[src*="svg"] {display:block;width:100%;border-radius:16px}
+.compass-home .callout:is([data-callout="compass-grid"],[data-callout="compass-actions"]) {
+  background:transparent;
+  margin:.6em 0;
+  padding:0;
+  border:0;
+  box-shadow:none;
+  container-type:inline-size;
+}
+.compass-home .callout:is([data-callout="compass-grid"],[data-callout="compass-actions"]) > .callout-title {display:none}
+.compass-home [data-callout="compass-actions"] p {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:8px;
+  margin:0;
+}
+.compass-home [data-callout="compass-actions"] br,
+.compass-home [data-callout="compass-grid"] > .callout-content > :not(.callout) {display:none}
+.compass-home [data-callout="compass-actions"] a {
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-decoration:none;
+  min-height:44px;
+  padding:7px 3px;
+  background:var(--cp-surface);
+  border:1px solid var(--cp-line);
+  color:var(--cp-blue);
+  font-size:.94em;
+  border-radius:12px;
+  font-weight:600;
+}
+.compass-home [data-callout="compass-actions"] a:first-of-type {
+  background:var(--cp-accent);
+  color:white;
+  border-color:transparent;
+}
+.compass-home [data-callout="compass-grid"] > .callout-content {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(min(224px,100%),1fr));
+  gap:12px;
+}
+.compass-home [data-callout="compass-grid"] .callout {
+  margin:0;
+  padding:16px;
+  border:1px solid var(--cp-line);
+  background:linear-gradient(115deg,var(--cp-surface),var(--cp-back));
+  min-width:0;
+}
+.compass-home [data-callout="compass-grid"] .callout-title {
+  color:var(--cp-blue);
+  align-items:center;
+  gap:9px;
+}
+.compass-home [data-callout="compass-grid"] .callout-title a {
+  color:var(--cp-ink);
+  font-size:1.05em;
+  text-decoration:none;
+}
+.compass-home [data-callout="compass-grid"] p {margin:8px 0 0;font-size:.88em;color:var(--cp-muted)}
+.compass-home [data-callout="compass-grid"] p a {color:var(--cp-muted);text-decoration:none}
+.compass-home [data-callout="compass-grid"] a:hover {text-decoration:underline}
+.compass-home [data-callout="compass-grid"] .callout:hover,
+.compass-home [data-callout="compass-actions"] a:hover {border-color:var(--cp-blue)}
+.compass-home [data-callout="calendar"] {--callout-icon:lucide-calendar-days}
+.compass-home [data-callout="briefcase"] {--callout-icon:lucide-briefcase}
+.compass-home [data-callout="book"] {--callout-icon:lucide-book-open}
+.compass-home [data-callout="activity"] {--callout-icon:lucide-activity}
+.compass-home [data-callout="heart"] {--callout-icon:lucide-heart}
+.compass-home [data-callout="house"] {--callout-icon:lucide-house}
+@container (max-width:510px) {
+  .compass-home [data-callout="compass-actions"] p {grid-template-columns:repeat(2,minmax(0,1fr))}
+  .compass-home [data-callout="compass-grid"] .callout {padding:12px 14px}
+}

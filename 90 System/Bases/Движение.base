@@ -1,0 +1,52 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("99 Archive")'
+properties:
+  file.name:
+    displayName: Запись
+views:
+  - type: table
+    name: Тренировки
+    filters: (note["type"] == "тренировка")
+    order:
+      - file.name
+      - дата
+      - вид
+      - минуты
+      - км
+      - нагрузка
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
+    summaries:
+      минуты: Sum
+      км: Sum
+  - type: table
+    name: Замеры
+    filters: (note["type"] == "замер")
+    order:
+      - file.name
+      - дата
+      - показатель
+      - значение
+      - единица
+      - условия
+    sort:
+      - property: дата
+        direction: DESC
+  - type: table
+    name: Достижения
+    filters: (note["type"] == "рекорд")
+    order:
+      - file.name
+      - дата
+      - показатель
+      - значение
+      - единица
+      - итог
+    sort:
+      - property: дата
+        direction: DESC
