@@ -7,3 +7,6 @@ Thumbs.db
 .obsidian/.*
 .compass-*/
 .trash/
+
+.vault-template-state.json
+.vault-template-backup/

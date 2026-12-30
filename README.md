@@ -1,15 +1,31 @@
 # Personal for Obsidian
 
-Стартовое хранилище для планирования, работы, учёбы, тренировок и личных записей. Навигация, шаблоны и таблицы на русском. Сине-серое оформление включено через CSS-сниппет.
+A starter vault for planning, work, learning, fitness, and personal notes. The vault navigation and note templates are in Russian. The blue-gray CSS snippet works in light and dark mode.
 
-## Начало работы
+## Open the vault
 
-1. Склонируй репозиторий или распакуй ZIP и открой полученную папку как хранилище Obsidian.
-2. Открой `Старт.md` в режиме чтения. Карточка «Начать» ведёт к первым шагам.
-3. Создай ежедневную заметку или вставь шаблон из `90 System/Templates`. Таблицы Bases заполнятся по мере появления записей.
+Open the template as a vault to explore it, or copy it to a new folder for personal use. Open `Старт.md` in Reading view and use the Getting Started link. Daily Notes, Templates, and Bases can be used without installing Compass.
 
-## Compass
+## Keep the projects separate
 
-Шаблон можно использовать со встроенными ежедневными заметками, шаблонами и Bases. Для автоматических сводок, расчёта нагрузки и напоминаний установи Compass из отдельного проекта. Инструкция находится в заметке «Телефон и синхронизация». Команды Compass отображаются на английском.
+- `~/project/obsidian/vault-template` contains the starter vault and the update script.
+- `~/project/obsidian/compass` contains the Compass plugin source. Run `npm install` there once to install its build dependencies.
+- `~/obsidian/Personal` contains your notes, installed plugins, and Obsidian settings.
 
-Для Android открой либо синхронизируй собственную копию хранилища и установи Compass на втором устройстве, если нужны его команды.
+## Update an existing personal vault
+
+Commit your template changes before running the updater. The script reads the committed version of the template and builds Compass from the current source checkout. Run these commands on the desktop with Git, Python 3.10 or later, Node.js 22 or later, npm, and zip installed.
+
+```bash
+cd "$HOME/project/obsidian/vault-template"
+python3 scripts/update-vault.py
+python3 scripts/update-vault.py --apply
+```
+
+The first command lists the proposed template changes. The second runs the Compass tests and installer, copies eligible template changes, and records the applied template hashes. Use `--vault /path/to/vault` or `--compass /path/to/compass` for custom locations. Use `--template-only` to skip Compass. For an existing vault based on a known template commit, use `--base <commit>` on the first update to recognize files that still match that commit.
+
+The updater manages the home page, navigation, system documentation, note templates, Bases, design assets, CSS snippets, and the Compass release files. It keeps local edits and previously tracked local deletions. Existing files that differ from both the target and the recorded template are listed for manual review. Template files removed upstream stay in the vault. Personal notes, course material, inbox entries, and sync settings are outside the template update.
+
+Template backups go into `.vault-template-backup`. Plugin backups go into `.compass-backup`. Restart Compass after updating, then let your existing sync finish before reopening it on Android. Enable the vault CSS snippet in Appearance if needed.
+
+For a fresh Compass installation, build the plugin and copy the three release files using the instructions in the Compass project.
