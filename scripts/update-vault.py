@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview or apply changes from the template and Compass repositories."""
+"""Preview or apply changes from Compass Template and the Compass plugin."""
 
 import argparse
 import hashlib
@@ -75,7 +75,7 @@ def main():
     parser.add_argument("--compass", type=Path, default=Path(__file__).resolve().parents[2] / "compass")
     parser.add_argument("--base", help="Optional template Git ref known to match the vault before this update")
     parser.add_argument("--template-only", action="store_true")
-    parser.add_argument("--apply", action="store_true", help="Apply the previewed update")
+    parser.add_argument("--apply", action="store_true", help="Build Compass and apply the current update plan")
     args = parser.parse_args()
     template = Path(__file__).resolve().parents[1]
     vault = args.vault.expanduser().resolve()
@@ -107,11 +107,14 @@ def main():
         else:
             print(f"Keep local edit: {path}")
             skipped += 1
-    print(f"Template {revision[:10]}: {len(changes)} changes, {skipped} local differences kept")
+    print(f"Compass Template {revision[:10]}: {len(changes)} changes, {skipped} local differences kept")
 
     compass = args.compass.expanduser().resolve()
     if not args.template_only:
-        manifest = json.loads((compass / "manifest.json").read_text())
+        manifest_path = compass / "manifest.json"
+        if not manifest_path.is_file():
+            parser.error(f"Compass source is missing at {compass}. Use --compass or --template-only.")
+        manifest = json.loads(manifest_path.read_text())
         if manifest.get("id") != "personal-compass":
             parser.error(f"Expected the Compass source repository: {compass}")
         print(f"Compass {manifest['version']}: test, build and deploy from {compass}")
@@ -139,7 +142,7 @@ def main():
         known[path] = digest(content)
     atomic_write(state, (json.dumps(known, ensure_ascii=False, indent=2) + "\n").encode())
     if backup is not None:
-        print(f"Template backup: {backup}")
+        print(f"Compass Template backup: {backup}")
 
 
 if __name__ == "__main__":
