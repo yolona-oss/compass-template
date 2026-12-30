@@ -8,8 +8,8 @@ Open the template as a vault to explore it, or copy it to a new folder for perso
 
 ## Keep the projects separate
 
-- `~/project/obsidian/vault-template` contains the starter vault and the update script.
-- `~/project/obsidian/compass` contains the Compass plugin source. Run `npm install` there once to install its build dependencies.
+- `~/projects/obsidian/vault-template` contains the starter vault and the update script.
+- `~/projects/obsidian/compass` contains the Compass plugin source. Run `npm install` there once to install its build dependencies.
 - `~/obsidian/Personal` contains your notes, installed plugins, and Obsidian settings.
 
 ## Update an existing personal vault
@@ -17,7 +17,7 @@ Open the template as a vault to explore it, or copy it to a new folder for perso
 Commit your template changes before running the updater. The script reads the committed version of the template and builds Compass from the current source checkout. Run these commands on the desktop with Git, Python 3.10 or later, Node.js 22 or later, npm, and zip installed.
 
 ```bash
-cd "$HOME/project/obsidian/vault-template"
+cd "$HOME/projects/obsidian/vault-template"
 python3 scripts/update-vault.py
 python3 scripts/update-vault.py --apply
 ```
