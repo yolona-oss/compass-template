@@ -1,0 +1,94 @@
+filters:
+  and:
+    - file.ext == "md"
+    - '!file.inFolder("00 Navigation")'
+    - '!file.inFolder("90 System")'
+    - '!file.inFolder("copilot")'
+    - 'file.path != "AGENTS.md" && file.path != "CLAUDE.md" && file.path != "Старт.md" && file.path != "README.md"'
+properties:
+  file.name:
+    displayName: Запись
+  file.folder:
+    displayName: Раздел
+  file.mtime:
+    displayName: Изменено
+  note.type:
+    displayName: Тип
+  note.wiki_checked:
+    displayName: Сверка
+  note.topic:
+    displayName: Тема
+  note.summary:
+    displayName: Итог
+  note.project:
+    displayName: Проект
+  note.next_step:
+    displayName: Дальше
+  note.memory_status:
+    displayName: Статус сведений
+  note.wiki_reviewed:
+    displayName: Обновлено
+views:
+  - type: table
+    name: Последние изменения
+    filters: '!file.inFolder("99 Archive")'
+    order:
+      - file.name
+      - file.folder
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+    limit: 10
+  - type: table
+    name: Все записи
+    order:
+      - file.name
+      - file.folder
+      - note.type
+      - note.summary
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Рабочий контекст
+    filters: 'file.inFolder("30 Work") || (note["area"] == "работа" && !file.inFolder("99 Archive"))'
+    order:
+      - file.name
+      - note.project
+      - note.summary
+      - note.next_step
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Статьи
+    filters: 'note["wiki_kind"] == "article" || note["type"] == "знание"'
+    order:
+      - file.name
+      - note.topic
+      - note.wiki_checked
+    sort:
+      - property: file.name
+        direction: ASC
+  - type: table
+    name: Нужна проверка
+    filters: 'note["memory_status"] == "hypothesis" || note["memory_status"] == "review" || (note["wiki_kind"] == "article" && !note["wiki_checked"])'
+    order:
+      - file.name
+      - note.memory_status
+      - file.mtime
+    sort:
+      - property: file.mtime
+        direction: DESC
+  - type: table
+    name: Личный контекст
+    filters: 'note["wiki_kind"] == "memory"'
+    order:
+      - file.name
+      - note.wiki_reviewed
+    sort:
+      - property: file.name
+        direction: ASC

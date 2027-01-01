@@ -7,6 +7,22 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  file.mtime:
+    displayName: Изменено
+  note.type:
+    displayName: Тип
+  note.date:
+    displayName: Дата
+  note.summary:
+    displayName: Итог
+  note.sleep:
+    displayName: Сон
+  note.energy:
+    displayName: Энергия
+  note.focus:
+    displayName: Фокус
+  note.habits:
+    displayName: Привычки
 views:
 - type: table
   name: За неделю

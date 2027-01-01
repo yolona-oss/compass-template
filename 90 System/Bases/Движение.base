@@ -6,47 +6,67 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  note.date:
+    displayName: Дата
+  note.activity:
+    displayName: Вид
+  note.minutes:
+    displayName: Минуты
+  note.km:
+    displayName: Км
+  note.exertion:
+    displayName: Нагрузка
+  note.summary:
+    displayName: Итог
+  note.metric:
+    displayName: Показатель
+  note.value:
+    displayName: Значение
+  note.unit:
+    displayName: Единица
+  note.conditions:
+    displayName: Условия
 views:
   - type: table
     name: Тренировки
     filters: (note["type"] == "тренировка")
     order:
       - file.name
-      - дата
-      - вид
-      - минуты
-      - км
-      - нагрузка
-      - итог
+      - note.date
+      - note.activity
+      - note.minutes
+      - note.km
+      - note.exertion
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
     summaries:
-      минуты: Sum
-      км: Sum
+      note.minutes: Sum
+      note.km: Sum
   - type: table
     name: Замеры
     filters: (note["type"] == "замер")
     order:
       - file.name
-      - дата
-      - показатель
-      - значение
-      - единица
-      - условия
+      - note.date
+      - note.metric
+      - note.value
+      - note.unit
+      - note.conditions
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Достижения
     filters: (note["type"] == "рекорд")
     order:
       - file.name
-      - дата
-      - показатель
-      - значение
-      - единица
-      - итог
+      - note.date
+      - note.metric
+      - note.value
+      - note.unit
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC

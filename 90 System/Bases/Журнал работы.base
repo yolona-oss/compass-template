@@ -3,52 +3,63 @@ filters:
     - file.ext == "md"
     - '!file.inFolder("90 System")'
     - '!file.inFolder("99 Archive")'
+    - '!file.inFolder("copilot")'
 properties:
   file.name:
     displayName: Запись
+  note.date:
+    displayName: Дата
+  note.project:
+    displayName: Проект
+  note.summary:
+    displayName: Итог
+  note.impact:
+    displayName: Эффект
+  note.check_date:
+    displayName: Проверка
 views:
   - type: table
     name: Планёрки
-    filters: (note["type"] == "встреча")
+    filters: note["type"] == "встреча"
     order:
       - file.name
-      - дата
-      - проект
-      - итог
+      - note.date
+      - note.project
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Результаты
-    filters: (note["type"] == "результат")
+    filters: note["type"] == "результат"
     order:
       - file.name
-      - дата
-      - проект
-      - итог
-      - эффект
+      - note.date
+      - note.project
+      - note.summary
+      - note.impact
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Решения
-    filters: (note["type"] == "решение")
+    filters: note["type"] == "решение"
     order:
       - file.name
-      - дата
-      - проект
-      - итог
-      - проверка
+      - note.date
+      - note.project
+      - note.summary
+      - note.check_date
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Отчёты
-    filters: (note["type"] == "отчёт")
+    filters: note["type"] == "отчёт"
     order:
       - file.name
-      - дата
-      - итог
+      - note.date
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
