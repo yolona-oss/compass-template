@@ -6,89 +6,109 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  note.date:
+    displayName: Дата
+  note.summary:
+    displayName: Итог
+  note.people:
+    displayName: Люди
+  note.next_contact:
+    displayName: Следующая связь
+  note.next_step:
+    displayName: Следующий шаг
+  note.status:
+    displayName: Статус
+  note.check_date:
+    displayName: Проверка
+  note.income:
+    displayName: Доход
+  note.expenses:
+    displayName: Расходы
+  note.currency:
+    displayName: Валюта
 views:
   - type: table
     name: Моменты
     filters: (note["type"] == "событие")
     order:
       - file.name
-      - дата
-      - итог
-      - люди
+      - note.date
+      - note.summary
+      - note.people
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Связь
     filters: note["type"] == "человек" && note["next_contact"] != null
     order:
       - file.name
-      - контакт
-      - шаг
+      - note.next_contact
+      - note.next_step
     sort:
-      - property: контакт
+      - property: note.next_contact
         direction: ASC
   - type: table
     name: Люди
     filters: (note["type"] == "человек")
     order:
       - file.name
-      - контакт
-      - шаг
+      - note.next_contact
+      - note.next_step
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Эксперименты
     filters: (note["type"] == "эксперимент")
     order:
       - file.name
-      - статус
-      - проверка
-      - итог
+      - note.status
+      - note.check_date
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Идеи
     filters: (note["type"] == "идея")
     order:
       - file.name
-      - статус
-      - шаг
+      - note.status
+      - note.next_step
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Поездки
     filters: (note["type"] == "поездка")
     order:
       - file.name
-      - дата
-      - статус
-      - итог
+      - note.date
+      - note.status
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Финансы
     filters: (note["type"] == "бюджет")
     order:
       - file.name
-      - дата
-      - доход
-      - расходы
-      - валюта
+      - note.date
+      - note.income
+      - note.expenses
+      - note.currency
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Дом
     filters: (note["type"] == "имущество")
     order:
       - file.name
-      - проверка
-      - шаг
+      - note.check_date
+      - note.next_step
     sort:
-      - property: проверка
+      - property: note.check_date
         direction: ASC

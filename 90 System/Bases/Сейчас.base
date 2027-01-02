@@ -6,14 +6,18 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  note.type:
+    displayName: Тип
+  note.summary:
+    displayName: Итог
 views:
   - type: table
     name: Текущие периоды
     filters: note["date"] && ((note["type"] == "день" && date(note["date"]).format("YYYY-MM-DD") == today().format("YYYY-MM-DD")) || (note["type"] == "неделя" && date(note["date"]).format("GGGG-[W]WW") == today().format("GGGG-[W]WW")) || (note["type"] == "месяц" && date(note["date"]).format("YYYY-MM") == today().format("YYYY-MM")) || (note["type"] == "квартал" && date(note["date"]).format("YYYY-[Q]Q") == today().format("YYYY-[Q]Q")) || (note["type"] == "год" && date(note["date"]).format("YYYY") == today().format("YYYY")))
     order:
       - file.name
-      - тип
-      - итог
+      - note.type
+      - note.summary
     sort:
       - property: file.name
         direction: ASC

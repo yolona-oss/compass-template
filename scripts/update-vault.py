@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Preview or apply changes from the template and Compass repositories."""
+"""Preview or apply changes from Compass Template and the Compass plugin."""
 
 import argparse
 import hashlib
@@ -8,6 +8,16 @@ from pathlib import Path
 import shutil
 import subprocess
 import tempfile
+
+
+STARTER_NOTES = {"01 Inbox/Входящие.md", "30 Work/Рабочие задачи.md", "60 Personal/About Me/Обо мне.md"}
+AGENT_FILES = {"AGENTS.md"} | {
+    f"copilot/copilot-custom-prompts/{command}.md"
+    for command in (
+        "Vault Resume", "Vault Work Task", "Vault Handoff",
+        "Wiki Draft Article", "Wiki Propose Memory", "Wiki Personal Recommendation",
+    )
+}
 
 
 def git(repo, *args):
@@ -29,14 +39,15 @@ def managed(path):
     return file.parent.as_posix() + "/" in suffixes and file.suffix in suffixes[file.parent.as_posix() + "/"]
 
 
-def blobs(repo, ref):
+def blobs(repo, ref, agent_files):
     for entry in git(repo, "ls-tree", "-r", "-z", ref).split(b"\0"):
         if not entry:
             continue
         metadata, raw_path = entry.split(b"\t", 1)
         mode, _, oid = metadata.split()
         path = raw_path.decode()
-        if mode in (b"100644", b"100755") and managed(path):
+        include = managed(path) or path in STARTER_NOTES or (agent_files and path in AGENT_FILES)
+        if mode in (b"100644", b"100755") and include:
             yield path, git(repo, "cat-file", "blob", oid.decode())
 
 
@@ -75,7 +86,9 @@ def main():
     parser.add_argument("--compass", type=Path, default=Path(__file__).resolve().parents[2] / "compass")
     parser.add_argument("--base", help="Optional template Git ref known to match the vault before this update")
     parser.add_argument("--template-only", action="store_true")
-    parser.add_argument("--apply", action="store_true", help="Apply the previewed update")
+    parser.add_argument("--agent-files", action="store_true",
+                        help="Install missing AGENTS.md and Copilot commands once")
+    parser.add_argument("--apply", action="store_true", help="Build Compass and apply the current update plan")
     args = parser.parse_args()
     template = Path(__file__).resolve().parents[1]
     vault = args.vault.expanduser().resolve()
@@ -86,13 +99,13 @@ def main():
     saved = read(state)
     known = json.loads(saved) if saved is not None else {}
     if args.base:
-        for path, content in blobs(template, args.base):
+        for path, content in blobs(template, args.base, args.agent_files):
             known.setdefault(path, digest(content))
 
     changes = []
     skipped = 0
     revision = git(template, "rev-parse", "HEAD").decode().strip()
-    for path, content in blobs(template, revision):
+    for path, content in blobs(template, revision, args.agent_files):
         file = target(vault, path)
         current = read(file)
         if current == content:
@@ -101,17 +114,25 @@ def main():
         if current is None and path in known:
             print(f"Keep local deletion: {path}")
             skipped += 1
+        elif current is not None and (path in STARTER_NOTES or path in AGENT_FILES):
+            # Remember that this user-owned file existed, even if it is later deleted.
+            known.setdefault(path, digest(content))
+            print(f"Keep existing file: {path}")
+            skipped += 1
         elif current is None or known.get(path) == digest(current):
             print(f"{'Add' if current is None else 'Update'}: {path}")
             changes.append((path, current, content))
         else:
             print(f"Keep local edit: {path}")
             skipped += 1
-    print(f"Template {revision[:10]}: {len(changes)} changes, {skipped} local differences kept")
+    print(f"Compass Template {revision[:10]}: {len(changes)} changes, {skipped} local differences kept")
 
     compass = args.compass.expanduser().resolve()
     if not args.template_only:
-        manifest = json.loads((compass / "manifest.json").read_text())
+        manifest_path = compass / "manifest.json"
+        if not manifest_path.is_file():
+            parser.error(f"Compass source is missing at {compass}. Use --compass or --template-only.")
+        manifest = json.loads(manifest_path.read_text())
         if manifest.get("id") != "personal-compass":
             parser.error(f"Expected the Compass source repository: {compass}")
         print(f"Compass {manifest['version']}: test, build and deploy from {compass}")
@@ -135,11 +156,19 @@ def main():
             copy = backup / path
             copy.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(file, copy)
-        atomic_write(file, content)
+            atomic_write(file, content)
+        else:
+            file.parent.mkdir(parents=True, exist_ok=True)
+            try:
+                with file.open("xb") as new_file:
+                    new_file.write(content)
+            except FileExistsError:
+                print(f"Keep file created during update: {path}")
+                continue
         known[path] = digest(content)
     atomic_write(state, (json.dumps(known, ensure_ascii=False, indent=2) + "\n").encode())
     if backup is not None:
-        print(f"Template backup: {backup}")
+        print(f"Compass Template backup: {backup}")
 
 
 if __name__ == "__main__":

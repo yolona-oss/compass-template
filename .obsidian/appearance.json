@@ -3,5 +3,6 @@
   "accentColor": "#4a81ce",
   "enabledCssSnippets": [
     "vault-design"
-  ]
+  ],
+  "theme": "obsidian"
 }

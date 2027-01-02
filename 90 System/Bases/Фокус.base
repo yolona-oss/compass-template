@@ -7,6 +7,22 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  note.next_step:
+    displayName: Следующий шаг
+  note.due:
+    displayName: Срок
+  note.area:
+    displayName: Сфера
+  note.current:
+    displayName: Сейчас
+  note.target:
+    displayName: Цель
+  note.unit:
+    displayName: Единица
+  note.status:
+    displayName: Статус
+  note.summary:
+    displayName: Итог
 views:
 - type: table
   name: В работе

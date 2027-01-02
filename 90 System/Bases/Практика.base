@@ -7,73 +7,89 @@ filters:
 properties:
   file.name:
     displayName: Запись
+  note.review:
+    displayName: Повтор
+  note.topic:
+    displayName: Тема
+  note.summary:
+    displayName: Итог
+  note.date:
+    displayName: Дата
+  note.minutes:
+    displayName: Минуты
+  note.status:
+    displayName: Статус
+  note.next_step:
+    displayName: Шаг
+  note.author:
+    displayName: Автор
 views:
   - type: table
     name: К повторению
     filters: note["review"] && date(note["review"]) <= today()
     order:
       - file.name
-      - повтор
-      - тема
-      - итог
+      - note.review
+      - note.topic
+      - note.summary
     sort:
-      - property: повтор
+      - property: note.review
         direction: ASC
   - type: table
     name: Занятия
     filters: (note["type"] == "занятие")
     order:
       - file.name
-      - дата
-      - тема
-      - минуты
-      - итог
-      - повтор
+      - note.date
+      - note.topic
+      - note.minutes
+      - note.summary
+      - note.review
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
     summaries:
-      минуты: Sum
+      note.minutes: Sum
   - type: table
     name: Все повторения
     filters: note["review"] != null
     order:
       - file.name
-      - повтор
-      - тема
+      - note.review
+      - note.topic
     sort:
-      - property: повтор
+      - property: note.review
         direction: ASC
   - type: table
     name: Понятия
     filters: (note["type"] == "знание")
     order:
       - file.name
-      - тема
-      - итог
+      - note.topic
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Курсы
     filters: (note["type"] == "курс")
     order:
       - file.name
-      - статус
-      - шаг
-      - тема
+      - note.status
+      - note.next_step
+      - note.topic
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC
   - type: table
     name: Библиотека
     filters: (note["type"] == "источник")
     order:
       - file.name
-      - автор
-      - статус
-      - тема
-      - итог
+      - note.author
+      - note.status
+      - note.topic
+      - note.summary
     sort:
-      - property: дата
+      - property: note.date
         direction: DESC

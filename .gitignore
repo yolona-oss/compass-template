@@ -10,3 +10,7 @@ Thumbs.db
 
 .vault-template-state.json
 .vault-template-backup/
+.copilot/
+copilot/*
+!copilot/copilot-custom-prompts/
+__pycache__/
