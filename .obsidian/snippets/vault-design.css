@@ -127,3 +127,46 @@
   .compass-home [data-callout="compass-actions"] p {grid-template-columns:repeat(2,minmax(0,1fr))}
   .compass-home [data-callout="compass-grid"] .callout {padding:12px 14px}
 }
+
+/* Section pages and compact journals */
+:is(.compass-home,.compass-page).markdown-preview-view {
+  --font-text:var(--font-interface);
+  font-family:var(--font-interface);
+}
+.theme-dark :is(.compass-page,.compass-map,.compass-journal).markdown-preview-view {
+  background:linear-gradient(155deg,#152235 0%,#111b29 52%,#141e2d);
+  --cp-back:#172333;
+  --cp-surface:#1c2b40;
+  --cp-muted:#c2d2e8;
+  --cp-line:#324762;
+  --text-normal:#d9e3f3;
+  --text-muted:#9aafca;
+  --background-primary:#141f2f;
+  --background-secondary:#202f43;
+}
+:is(.compass-home,.compass-page,.compass-entry) .callout[data-callout="compass-load"].is-collapsed .cp-mini,
+.compass-journal.markdown-preview-view .metadata-container {display:none}
+.compass-home [data-callout="folder"] {--callout-icon:lucide-folder-open}
+.compass-map [data-callout="compass-grid"] .callout {
+  border-radius:17px;
+  padding:18px;
+}
+.compass-map [data-callout="compass-grid"] p a {
+  display:inline-block;
+  padding-block:4px;
+  line-height:1.55;
+}
+:is(.compass-page,.compass-home) a.external-link[href^="obsidian:"] {
+  padding-inline-end:0;
+  background-image:none;
+}
+:is(.compass-page,.compass-map,.compass-journal) .callout[data-callout="tip"].is-collapsed {
+  border:1px solid var(--cp-line);
+  background:transparent;
+}
+
+.compass-map [data-callout="compass-grid"] > .callout-content {padding:0}
+.compass-map [data-callout="compass-grid"] .callout-content {padding-inline-start:0}
+.compass-map [data-callout="compass-grid"] .callout-title {font-weight:650}
+.compass-map [data-callout="compass-grid"] p {line-height:1.55}
+.compass-map [data-callout="compass-grid"] .callout-content p a:hover {color:var(--cp-blue)}

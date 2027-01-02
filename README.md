@@ -4,11 +4,17 @@ An Obsidian starter vault for planning, work, learning, fitness, and personal no
 
 ## Open the vault
 
-Open the template as a vault to explore it, or copy it to a new folder for personal use. Open `Старт.md` in Reading view and use the Getting Started link. Daily Notes, Templates, and Bases can be used without installing Compass.
+Open the template as a vault to explore it, or copy it to a new folder for personal use. Open `Старт.md` in Reading view. Follow the links to the inbox or browse all sections in `00 Navigation/Разделы.md`. Daily Notes, Templates, and Bases can be used without installing Compass.
+
+## Capture a thought
+
+Enable [Compass 1.7 or later](https://github.com/yolona-oss/compass#install) to write directly on Home. Press Enter to save. Choose a project to file a thought or task there. From a project note, **Quick capture** on the ribbon selects that project automatically. Ctrl+Shift+Space opens the same form in a fresh copy. The updater preserves existing key bindings and device appearance. Bind the command in Settings → Hotkeys if needed.
+
+Use the sliders to hide any home panel on this device. The inbox picker lets you move individual thoughts by hand. The workshop groups project ideas and links to the originals. Reports show this week's totals without creating a report file. The [short guide](90%20System/Первые%20пять%20минут.md) covers the workflow and undo.
 
 ## Use the vault as shared memory
 
-Open `00 Navigation/Вики.md` to find projects, notes, decisions, and material due for review. Keep a task in its project or add a checkbox to `30 Work/Рабочие задачи.md`. Use `#work` outside the work folder. Set `next_step` in a project to show its next action on the home page. A dated entry under **Где остановились** lets another session resume from the same note.
+Open `00 Navigation/Вики.md` to find projects, notes, decisions, and material due for review. Keep a task in its project or add a checkbox to `30 Work/Рабочие задачи.md`. Use `#work` outside the work folder. Set `next_step` to show the next action in project views and recent project cards. A dated entry under **Где остановились** lets another session resume from the same note.
 
 The template includes an empty personal context page, optional agent instructions, and six Copilot commands. Review `AGENTS.md` before using an agent that loads it automatically. In Copilot Chat, use the slash menu to choose **Vault Resume**, **Vault Work Task**, or **Vault Handoff**. Attach only the sources needed for the request. The [workflow guide](90%20System/Wiki%20workflow.md) covers the other commands, manual editing, and access boundaries. The template supplies no model credentials or plugin settings.
 

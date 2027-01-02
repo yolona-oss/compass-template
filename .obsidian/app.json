@@ -2,5 +2,8 @@
   "newFileLocation": "folder",
   "newFileFolderPath": "01 Inbox",
   "attachmentFolderPath": "80 Attachments",
-  "alwaysUpdateLinks": true
+  "alwaysUpdateLinks": true,
+  "openBehavior": "file:Старт.md",
+  "defaultViewMode": "preview",
+  "livePreview": true
 }
